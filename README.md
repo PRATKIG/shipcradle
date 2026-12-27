@@ -170,3 +170,9 @@ Those are exact commits. A version tag can be pointed at new code by an attacker
 - [Servewright](https://github.com/PRATKIG/servewright) tells you which model fits your GPU and writes the server setup
 
 Found a bug or missing something? [Open an issue](https://github.com/PRATKIG/shipcradle/issues).
+
+## About the author
+
+Hi, I'm Prateek. I founded [SettleBuddy](https://settlebuddy.io), one AI app for your whole move to a new country. It covers visas, housing, learning the language and settling in.
+
+Made by **Prateek Singh** ([Instagram](https://www.instagram.com/yours_trulyprateek/)), founder of **SettleBuddy** ([settlebuddy.io](https://settlebuddy.io))
