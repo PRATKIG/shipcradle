@@ -1,0 +1,12 @@
+services:
+  app:
+    image: ${IMAGE:-[[.Name]]:local}
+    build: .
+    ports: ["${PUBLISH:-[[.Port]]}:[[.Port]]"]
+    restart: unless-stopped
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m

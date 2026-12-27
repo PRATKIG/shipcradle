@@ -1,0 +1,30 @@
+name: docker
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [python, node, go]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version: stable
+          cache: false
+      - run: go build -o /tmp/shipcradle .
+      - run: SHIPCRADLE=/tmp/shipcradle sh examples/try.sh ${{ matrix.app }}
+      - name: Check the generated workflow
+        run: |
+          mkdir /tmp/check && cp -R examples/${{ matrix.app }}/. /tmp/check && cd /tmp/check && git init -q .
+          /tmp/shipcradle init . && go run github.com/rhysd/actionlint/cmd/actionlint@latest && shellcheck deploy.sh

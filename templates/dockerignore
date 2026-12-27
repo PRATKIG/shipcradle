@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.env.*
+*.pem
+*.key
+.venv
+__pycache__
+node_modules
+Dockerfile
+compose.yaml
+deploy.sh
